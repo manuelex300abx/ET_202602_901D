@@ -18,12 +18,35 @@ def leer_opcion():
     except ValueError:
         print("no se a seleccionado un dato valido.")
 
-def validar_codigo(codigo):
+def validar_herramienta(herramientas):
     try:
-        if codigo is None:
+        if herramientas is None:
             return False
-        codigo_sin_espacios = codigo.strip()
+        codigo_sin_espacios = herramientas.strip()
         if codigo_sin_espacios == "":
+            return False
+        else:
+            return True
+    except ValueError:
+        return False
+
+def categoria_herramientas(cat_herramientas):
+    try:
+        if cat_herramientas is None:
+            return False
+        cat_herramientas_sin_espacio = cat_herramientas.strip()
+        if cat_herramientas_sin_espacio == "":
+            return False
+        else:
+            return True
+    except ValueError:
+        return False
+def sub_cat_herramientas(sub_ct_herramientas):
+    try:
+        if sub_ct_herramientas is None:
+            return False
+        sub_ct_herramientas_sin_espacio = sub_ct_herramientas.strip()
+        if sub_ct_herramientas_sin_espacio == "":
             return False
         else:
             return True
@@ -51,8 +74,7 @@ def validar_precio(precio):
         return False
 
 def unidades_por_categoria(categoria):
-    unidades = input("las unidades por categoria son: ")
-    unidades = herramientas(categoria)
+    unidades = input("que categoria desea buscar: ")
     herramientas ={
         'H001': ['taladro percutor','electrica','taladro','bosch','Alemania',True],
         'H002': ['martillo carpintero','manual','martillo','stanley','Usa',False],
@@ -61,6 +83,8 @@ def unidades_por_categoria(categoria):
         'H005':['juego llaves','manual','llave','Tramontina','Brasil',False],
         'H006':['Lijadora orbital','electrica','lijadora','Makita','Japon',True]
     }
+    for i in range (herramientas(2)):
+        print("herramientas mostradas")
     bodega = {
         'H001':[89990, 8],
         'H002':[12990, 15],
@@ -69,17 +93,19 @@ def unidades_por_categoria(categoria):
         'H005':[34990, 6],
         'H006':[79990, 4]
     }
+    print("los onjetos en bodega y su precio son: ",bodega)
 
 def buscar_herramientas(herramientas_disponibles):
     print("---Buscar herramientas---")
-    nombre_buscar = input("")
+    nombre_buscar = input("Que herramienta desea buscar: ")
 def actualizar_precio(herramientas_disponibles):
     print("---actualizar precio---")
-    precio_nuevo = validar_precio(precio)
+    precio_nuevo = int(input("seleccione un nuevo precio: "))
     if precio_nuevo is None:
         print("el codigo no existe.")
     else:
         print("desea actualizar el precio(S/N): ")
+
         
 def agregar_herramienta(herramientas_disponibles):
     herramienta_agregar = input("que herramienta desea agregar: ")
@@ -88,13 +114,14 @@ def agregar_herramienta(herramientas_disponibles):
 def eliminar_herramienta(herramientas_disponibles):
     herramienta_eliminar = input("que herramienta desea eliminar: ")
 def main():
-    cursos_disponibles = []
     while True:
+        herramientas_totales =[]
+        
         menu_principal()
         opcion = leer_opcion()
         match opcion:
             case 1:
-                unidades_por_categoria()
+                unidades_por_categoria(categoria_herramientas)
             case 2:
                 buscar_herramientas()
             case 3:
@@ -106,5 +133,4 @@ def main():
             case 6:
                 print("programa finalizado.")
                 break
-
 main()
