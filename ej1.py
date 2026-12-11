@@ -83,8 +83,7 @@ def unidades_por_categoria(categoria):
         'H005':['juego llaves','manual','llave','Tramontina','Brasil',False],
         'H006':['Lijadora orbital','electrica','lijadora','Makita','Japon',True]
     }
-    for i in range (herramientas(2)):
-        print("herramientas mostradas")
+
     bodega = {
         'H001':[89990, 8],
         'H002':[12990, 15],
@@ -93,11 +92,13 @@ def unidades_por_categoria(categoria):
         'H005':[34990, 6],
         'H006':[79990, 4]
     }
-    print("los onjetos en bodega y su precio son: ",bodega)
 
-def buscar_herramientas(herramientas_disponibles):
-    print("---Buscar herramientas---")
-    nombre_buscar = input("Que herramienta desea buscar: ")
+def unidades_categoria(herramientas,bodega,categoria):
+    
+
+
+
+def busqueda_precio()
 def actualizar_precio(herramientas_disponibles):
     print("---actualizar precio---")
     precio_nuevo = int(input("seleccione un nuevo precio: "))
@@ -113,6 +114,9 @@ def agregar_herramienta(herramientas_disponibles):
     
 def eliminar_herramienta(herramientas_disponibles):
     herramienta_eliminar = input("que herramienta desea eliminar: ")
+
+
+
 def main():
     while True:
         herramientas_totales =[]
